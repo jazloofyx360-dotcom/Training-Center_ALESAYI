@@ -136,7 +136,7 @@ iframe {
 
 @keyframes cubeRotate {
   from { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
-  to   { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); } /* تقليل الزاوية إلى 30 درجة */
+  to   { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
 }
 
 /* ===== شعار ميتسوبيشي MMC ===== */
@@ -177,17 +177,18 @@ iframe {
   background: #e60012;
   padding: 3px 8px;
   border-radius: 4px;
-  display: inline-block;
 }
 
 /* ⚡ تصميم خاص للجوال */
 @media (max-width: 600px) {
   h1, h2 { font-size: 1.2rem; }
   .container {
-    width: 70%;
-    max-width: 350px;
+    width: 90%;
+    max-width: 450px;
     margin-top: 100px;
-    max-height: 60vh;
+    max-height: 40vh;
+   
+    
   }
   .cube {
     width: 200px;
@@ -319,7 +320,7 @@ function showPasswordInput() {
         '<h2>' + (lang === 'ar' ? 'أدخل كلمة المرور' : 'Enter Password') + '</h2>' +
         '<input type="password" id="passwordInput" placeholder="' + (lang === 'ar' ? 'كلمة المرور' : 'Password') + '" />' +
         '<button onclick="checkPassword(\'' + correctPassword + '\')">' + (lang === 'ar' ? 'تأكيد' : 'Confirm') + '</button>' +
-        '<button class="back-btn" onclick="showCourseOptions()">' + (lang === 'ar' ? 'رجوع' : 'Back') + '</button>';
+        '<button class="back-btn" onclick="showCourseOptions()">' + (lang === 'ar' ? 'الذهب إلى التقييم' : 'Go to Evaluation') + '</button>';
 }
 function checkPassword(correctPassword) {
     var enteredPassword = document.getElementById('passwordInput').value;
@@ -335,12 +336,12 @@ function showGoogleForm() {
     if (selectedQuiz === "serviceadvisor") {
         formURL = "https://docs.google.com/forms/d/1LmLC9OI1-2PCdKQDypQqih0yROCu94_zyO3axObHZ90/viewform?embedded=true"; 
     } else if (selectedQuiz === "salesmarketing") {
-        formURL = "https://docs.google.com/forms/d/1mNwhHpuGnm9GyxNVYGn9mHpeoxohkAT1yujSjQXDg-Q/viewform?embedded=true"; 
+        formURL = "https://forms.gle/SoroUemofhoK96uP6"; 
     }
     document.getElementById('app').innerHTML =
         '<h2>' + (lang === 'ar' ? 'نموذج الاختبار' : 'Quiz Form') + '</h2>' +
         '<iframe src="' + formURL + '"></iframe>' +
-        '<button class="back-btn" onclick="showCourseOptions()">' + (lang === 'ar' ? 'رجوع' : 'Back') + '</button>';
+        '<button class="back-btn" onclick="showCourseOptions()">' + (lang === 'ar' ? 'الذهب إلى التقييم' : 'Go to Evaluation') + '</button>';
 }
 document.addEventListener('visibilitychange', function() {
     if (document.visibilityState === 'hidden' && inTestPage) {
